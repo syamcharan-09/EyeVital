@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EyeVital - AI-Powered Eye Health Analysis</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- TensorFlow.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.2.0/dist/tf.min.js"></script>
+<!-- (Optional) Face landmarks model -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/face-landmarks-detection"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.3.0/dist/chart.umd.min.js"></script>
+
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>👁️ EyeVital</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#scan">Eye Scan</a></li>
+                <li><a href="#results">Results</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2>Discover Your Eye Health Instantly</h2>
+                <p>Advanced AI analysis for age detection, health screening, and wellness insights</p>
+                <button class="cta-button" onclick="startScan()">Start Eye Scan</button>
+            </div>
+        </section>
+
+        <!-- Camera Section -->
+        <section id="scan" class="camera-section" style="display: none;">
+            <h2>Eye Health Scanner</h2>
+            <div class="camera-container">
+                <video id="camera-stream" autoplay muted></video>
+                <canvas id="canvas" style="display: none;"></canvas>
+                <div class="camera-controls">
+                    <button id="capture-btn" class="capture-button">📸 Capture Image</button>
+                    <button id="analyze-btn" class="analyze-button" style="display: none;">🔍 Analyze</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results" class="results-section" style="display: none;">
+            <h2>Analysis Results</h2>
+            <canvas id="healthChart" width="400" height="200"></canvas>
+
+            <div class="results-container">
+                <div class="result-card">
+                    <h3>🎂 Estimated Age</h3>
+                    <p id="age-result">--</p>
+                </div>
+                <div class="result-card">
+                    <h3>❤️ Health Indicators</h3>
+                    <div id="health-results">
+                        <p>Analyzing...</p>
+                    </div>
+                </div>
+                <div class="result-card">
+                    <h3>💡 Recommendations</h3>
+                    <div id="recommendations">
+                        <p>Processing...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="about" class="features">
+            <h2>Revolutionary Eye Health Features</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>🔬 Multi-Biometric Analysis</h3>
+                    <p>Detect diabetes, hypertension, cholesterol levels through eye patterns</p>
+                </div>
+                <div class="feature-card">
+                    <h3>😴 Sleep & Stress Detection</h3>
+                    <p>Monitor fatigue levels and stress indicators in real-time</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🎯 Age Progression</h3>
+                    <p>Visualize how lifestyle choices affect your appearance over time</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔒 Privacy First</h3>
+                    <p>All processing happens on your device - no data sent to servers</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 EyeVital - Innovation for Health</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
